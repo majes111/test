@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-PRM | WSPR Milanów</title>
+
+    <style>
+        :root{
+            --navy:#12324a;
+            --navy-dark:#0b2435;
+            --teal:#159a9c;
+            --teal-light:#e8f7f6;
+            --red:#c94b4b;
+            --text:#23323d;
+            --muted:#6f7d86;
+            --border:#dbe4e8;
+            --surface:#ffffff;
+            --background:#edf3f5;
+        }
+
+        *{box-sizing:border-box}
+
+        body{
+            margin:0;
+            color:var(--text);
+            font:15px "Segoe UI",Arial,sans-serif;
+            background:
+                linear-gradient(#0b2435cc,#0b2435cc),
+                url("tlo.png") center/cover fixed no-repeat;
+        }
+
+        .page{
+            max-width:920px;
+            margin:38px auto 60px;
+            padding:0 20px;
+        }
+
+        .topbar{
+            display:flex;
+            align-items:center;
+            gap:16px;
+            padding:18px 25px;
+            background:var(--navy-dark);
+            color:#fff;
+            border-radius:10px 10px 0 0;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:70px;
+            height:54px;
+            flex-shrink:0;
+            border:0;
+            border-radius:0;
+            color:inherit;
+            font-size:inherit;
+            font-weight:normal;
+        }
+
+        .logo img{
+            display:block;
+            max-width:100%;
+            max-height:100%;
+            width:auto;
+            height:auto;
+            object-fit:contain;
+        }
+
+        .topbar strong{
+            display:block;
+            font-size:17px;
+            letter-spacing:.3px;
+        }
+
+        .topbar small{
+            display:block;
+            margin-top:3px;
+            color:#b9cbd3;
+        }
+
+        .content{
+            background:var(--background);
+            padding:22px;
+            border-radius:0 0 10px 10px;
+        }
+
+        .intro{
+            position:relative;
+            overflow:hidden;
+            padding:32px;
+            background:var(--surface);
+            border-left:6px solid var(--teal);
+            border-radius:8px;
+            box-shadow:0 8px 24px #102f4012;
+        }
+
+        .intro:after{
+            content:"EKMCR";
+            position:absolute;
+            right:25px;
+            bottom:15px;
+            color:#159a9c12;
+            font-size:58px;
+            font-weight:800;
+            letter-spacing:4px;
+        }
+
+        .kicker{
+            margin:0 0 10px;
+            color:var(--teal);
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:1.5px;
+            text-transform:uppercase;
+        }
+
+        h1{
+            position:relative;
+            z-index:1;
+            margin:0 0 12px;
+            color:var(--navy);
+            font-size:30px;
+            font-weight:700;
+        }
+
+        .intro p{
+            position:relative;
+            z-index:1;
+            max-width:680px;
+            margin:0;
+            color:var(--muted);
+            line-height:1.65;
+        }
+
+        .required-note{
+            position:relative;
+            z-index:1;
+            margin:22px 0 0;
+            color:var(--red);
+            font-size:13px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:16px;
+            margin-top:16px;
+        }
+
+        .field-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:18px;
+        }
+
+        .gcs-grid{
+            grid-template-columns:repeat(3,1fr);
+        }
+
+        .gcs-grid .option{
+            min-width:0;
+            overflow-wrap:anywhere;
+        }
+
+        .final-grid{
+            display:grid;
+            grid-column:1/-1;
+            grid-template-columns:repeat(2,1fr);
+            gap:16px;
+        }
+
+        .field label{
+            margin-bottom:8px;
+            font-size:14px;
+        }
+
+        .question{
+            padding:25px;
+            background:var(--surface);
+            border:1px solid var(--border);
+            border-left:6px solid var(--teal);
+            border-radius:8px;
+            box-shadow:0 5px 16px #102f400d;
+        }
+
+        .question.full{
+            grid-column:1/-1;
+        }
+
+        .question-head{
+            display:flex;
+            align-items:flex-start;
+            gap:13px;
+            margin-bottom:20px;
+        }
+
+        .number{
+            display:grid;
+            place-items:center;
+            flex:none;
+            width:30px;
+            height:30px;
+            border-radius:7px;
+            background:var(--teal-light);
+            color:var(--teal);
+            font-weight:700;
+        }
+
+        label,
+        legend{
+            display:block;
+            margin:0;
+            padding:0;
+            color:var(--navy);
+            font-size:16px;
+            font-weight:650;
+        }
+
+        fieldset{
+            border:0;
+            margin:0;
+            padding:0;
+            min-width:0;
+        }
+
+        .required{
+            color:var(--red);
+        }
+
+        .text,
+        textarea{
+            width:100%;
+            padding:13px 14px;
+            border:1px solid var(--border);
+            border-radius:6px;
+            outline:0;
+            background:#fbfdfe;
+            color:var(--text);
+            font:inherit;
+            transition:.2s;
+        }
+
+        .text{
+            height:48px;
+        }
+
+            .unit-input{
+                display:flex;
+                align-items:stretch;
+            }
+
+            .unit-input .text{
+                min-width:0;
+                border-radius:6px 0 0 6px;
+            }
+
+            .unit{
+                display:flex;
+                align-items:center;
+                padding:0 14px;
+                border:1px solid var(--border);
+                border-left:0;
+                border-radius:0 6px 6px 0;
+                background:#edf3f5;
+                color:var(--muted);
+                font-weight:600;
+                white-space:nowrap;
+            }
+
+        textarea{
+            min-height:125px;
+            resize:vertical;
+        }
+
+        .text::placeholder,
+        textarea::placeholder{
+            color:#9aa8af;
+        }
+
+        .text:focus,
+        textarea:focus{
+            border-color:var(--teal);
+            box-shadow:0 0 0 3px #159a9c1c;
+            background:#fff;
+        }
+
+        .options{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px;
+        }
+
+        .option{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            min-height:48px;
+            padding:12px 14px;
+            border:1px solid var(--border);
+            border-radius:6px;
+            background:#fff;
+            color:#40515b;
+            cursor:pointer;
+            font-weight:600;
+            transition:.2s;
+        }
+
+        .option:hover{
+            border-color:var(--teal);
+            background:var(--teal-light);
+        }
+
+        .option:has(input:checked){
+            border-color:var(--teal);
+            background:var(--teal-light);
+            color:var(--navy);
+            box-shadow:0 0 0 2px #159a9c26;
+        }
+
+        .option:focus-within{
+            border-color:var(--teal);
+            box-shadow:0 0 0 3px #159a9c1c;
+        }
+
+        .option input{
+            width:17px;
+            height:17px;
+            accent-color:var(--teal);
+        }
+
+        .icd-link{
+            display:inline-block;
+            margin-bottom:14px;
+            color:var(--teal);
+            font-weight:700;
+            text-decoration:underline;
+        }
+
+        .icd-link:hover{
+            color:var(--navy);
+        }
+
+        .gcs-result{
+            margin-top:18px;
+            padding:12px 16px;
+            border-radius:6px;
+            color:var(--navy);
+            font-size:16px;
+            font-weight:700;
+            text-align:center;
+        }
+
+        .gcs-none{
+            background:#edf3f5;
+        }
+
+        .gcs-mild{
+            background:#fff3a6;
+        }
+
+        .gcs-moderate{
+            background:#ffc477;
+        }
+
+        .gcs-severe{
+            background:#ff9999;
+        }
+
+        .ekg-result{
+            margin-top:18px;
+            padding:12px 16px;
+            border-radius:6px;
+            color:var(--navy);
+            font-size:16px;
+            font-weight:700;
+            text-align:center;
+        }
+
+        .ekg-normal{
+            background:#b8e6b8;
+        }
+
+        .ekg-abnormal{
+            background:#fff3a6;
+        }
+
+        .ekg-not-performed{
+            background:#edf3f5;
+        }
+
+        .parameter-low{
+            border-color:#c94b4b;
+            background:#ffe3e3;
+        }
+
+        .parameter-high{
+            border-color:#d6a400;
+            background:#fff3a6;
+        }
+
+        .error{
+            display:none;
+            margin-top:10px;
+            color:var(--red);
+            font-size:13px;
+        }
+
+        .actions{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-top:20px;
+        }
+
+        button{
+            border:0;
+            border-radius:6px;
+            padding:13px 24px;
+            font:600 14px inherit;
+            cursor:pointer;
+        }
+
+        button:disabled{
+            opacity:.55;
+            cursor:not-allowed;
+            box-shadow:none;
+        }
+
+        .submit{
+            background:var(--teal);
+            color:#fff;
+            box-shadow:0 5px 12px #159a9c40;
+        }
+
+        .submit:hover{
+            background:#107f81;
+        }
+
+        .submit:disabled:hover{
+            background:var(--teal);
+        }
+
+        .reset{
+            background:transparent;
+            color:var(--navy);
+        }
+
+        .reset:hover{
+            background:#ffffff55;
+        }
+
+        .preview-dialog{
+            width:min(86vw,760px);
+            max-width:none;
+            height:auto;
+            max-height:none;
+            overflow:visible;
+            padding:0;
+            border:0;
+            background:transparent;
+        }
+
+        .preview-dialog::backdrop{
+            background:#071923cc;
+        }
+
+        .preview-sheet{
+            transform-origin:top center;
+            overflow:visible;
+            padding:30px 36px;
+            background:#fff;
+            color:var(--text);
+            box-shadow:0 14px 40px #00000040;
+        }
+
+        .preview-title{
+            margin:0 0 6px;
+            color:var(--navy);
+            font-size:21px;
+        }
+
+        .preview-subtitle{
+            margin:0 0 20px;
+            color:var(--muted);
+        }
+
+        .preview-fields{
+            display:grid;
+            gap:10px;
+        }
+
+        .preview-field{
+            padding-bottom:9px;
+            border-bottom:1px solid var(--border);
+        }
+
+        .preview-field strong{
+            display:block;
+            margin-bottom:5px;
+            color:var(--navy);
+            font-size:13px;
+        }
+
+        .preview-field span{
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+        }
+
+        .preview-attachments{
+            margin-top:16px;
+            padding-top:12px;
+            border-top:2px solid var(--teal);
+        }
+
+        .preview-attachments h3{
+            margin:0 0 10px;
+            color:var(--navy);
+            font-size:16px;
+        }
+
+        .preview-attachments ul{
+            margin:0;
+            padding-left:20px;
+        }
+
+        .preview-actions{
+            display:flex;
+            justify-content:flex-end;
+            gap:10px;
+            margin-top:20px;
+        }
+
+        @media (max-width:620px){
+            .preview-dialog{
+                width:96vw;
+            }
+
+            .preview-sheet{
+                padding:24px 20px;
+            }
+
+            .preview-actions{
+                flex-direction:column-reverse;
+            }
+
+            .preview-actions button{
+                width:100%;
+            }
+        }
+
+        .footer{
+            margin-top:18px;
+            color:#dbe7eb;
+            font-size:12px;
+            font-weight:700;
+            text-align:center;
+        }
+
+        .auth-panel,
+        .dashboard-panel{
+            padding:28px;
+            background:var(--surface);
+            border-radius:8px;
+            box-shadow:0 8px 24px #102f4012;
+        }
+
+        .auth-panel{
+            max-width:480px;
+            margin:20px auto;
+        }
+
+        .auth-panel h1,
+        .dashboard-panel h1{
+            margin-bottom:10px;
+        }
+
+        .auth-panel p,
+        .dashboard-panel p{
+            color:var(--muted);
+            line-height:1.6;
+        }
+
+        .auth-panel .field{
+            margin-top:16px;
+        }
+
+        .auth-status{
+            min-height:20px;
+            margin:14px 0 0;
+            color:var(--red);
+            font-size:13px;
+        }
+
+        .app-navigation{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            margin-bottom:16px;
+            padding:14px 18px;
+            background:var(--surface);
+            border-radius:8px;
+        }
+
+        .app-navigation strong{
+            color:var(--navy);
+        }
+
+        .app-navigation-actions{
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .app-navigation button{
+            width:auto;
+        }
+
+        .dashboard-panel{
+            min-height:260px;
+            padding:36px;
+        }
+
+        [hidden]{
+            display:none !important;
+        }
+
+        @media(max-width:700px){
+            .page{
+                margin-top:12px;
+                padding:0 10px;
+            }
+
+            .content{
+                padding:12px;
+            }
+
+            .intro{
+                padding:25px 21px;
+            }
+
+            h1{
+                font-size:25px;
+            }
+
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .question.full{
+                grid-column:auto;
+            }
+
+            .options{
+                grid-template-columns:1fr;
+            }
+
+            .gcs-grid{
+                grid-template-columns:1fr;
+            }
+
+            .final-grid{
+                grid-template-columns:1fr;
+            }
+
+            .actions{
+                flex-direction:column-reverse;
+                gap:8px;
+            }
+
+            button{
+                width:100%;
+            }
+
+            .app-navigation{
+                align-items:stretch;
+                flex-direction:column;
+            }
+
+            .app-navigation-actions{
+                flex-direction:column;
+            }
+
+            .app-navigation button{
+                width:100%;
+            }
+
+            .auth-panel,
+            .dashboard-panel{
+                padding:22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header class="topbar">
+            <div class="logo">
+    <img src="unnamed.png" alt="Logo WSPR Milanów">
+</div>
+            <div>
+                <strong>WSPR Milanów</strong>
+    <small>E-PRM</small>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="auth-panel" id="loginView">
+                <h1>Logowanie</h1>
+                <form id="loginForm">
+                    <div class="field">
+            <label for="loginEmail">Login</label>
+                        <input class="text" id="loginEmail" type="email" autocomplete="username" required disabled>
+                    </div>
+                    <div class="field">
+                        <label for="loginPassword">Hasło</label>
+                        <input class="text" id="loginPassword" type="password" autocomplete="current-password" required disabled>
+                    </div>
+                    <p class="auth-status" id="loginStatus" role="status" aria-live="polite">
+                        Logowanie zostanie włączone po skonfigurowaniu projektu Firebase.
+                    </p>
+                    <button class="submit" id="loginButton" type="submit" disabled>Zaloguj się</button>
+                </form>
+            </section>
+
+            <section id="appView" hidden>
+                <nav class="app-navigation" aria-label="Nawigacja E-PRM">
+                    <strong id="navWelcome"></strong>
+                    <div class="app-navigation-actions">
+                        <button class="submit" id="openKmcr" type="button">E-KMCR</button>
+                        <button class="reset" id="logoutButton" type="button">Wyloguj</button>
+                    </div>
+                </nav>
+
+                <section class="dashboard-panel" id="dashboardView">
+                    <p class="kicker">E-PRM</p>
+                    <h1 id="dashboardWelcome"></h1>
+                    <p>Wybierz zakładkę E-KMCR, aby otworzyć kartę medycznych czynności ratunkowych.</p>
+                </section>
+
+                <section id="kmcrView" hidden>
+            <section class="intro">
+                <p class="kicker">Dokumentacja medyczna</p>
+                <h1>E-KMCR</h1>
+                <p>
+                    Formularz służy do zebrania informacji dotyczących przebiegu
+                    interwencji oraz dodatkowych uwag zespołu ratownictwa medycznego.
+                </p>
+                <p class="required-note">* Pole wymagane</p>
+            </section>
+
+            <form id="form">
+                <div class="form-grid">
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">01</div>
+                            <label>Informacje o wyjeździe</label>
+                        </div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="departureDate">Data wyjazdu <span class="required">*</span></label>
+                                <input class="text" type="date" id="departureDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="departureTime">Godzina wyjazdu <span class="required">*</span></label>
+                                <input class="text" type="time" id="departureTime" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="returnTime">Godzina powrotu <span class="required">*</span></label>
+                                <input class="text" type="time" id="returnTime" required>
+                            </div>
+
+                            <div class="field">
+                                <label>Oznaczenie ambulansu <span class="required">*</span></label>
+                                <div class="options compact">
+                                    <label class="option"><input type="radio" name="ambulance" required> P</label>
+                                    <label class="option"><input type="radio" name="ambulance"> P (Kontener)</label>
+                                    <label class="option"><input type="radio" name="ambulance"> S</label>
+                                    <label class="option"><input type="radio" name="ambulance"> S (Kontener)</label>
+                                    <label class="option"><input type="radio" name="ambulance"> ASR</label>
+                                    <label class="option"><input type="radio" name="ambulance"> MotoAmbulans</label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">02</div>
+                            <label for="place">Miejsce zdarzenia <span class="required">*</span></label>
+                        </div>
+                        <input class="text" id="place" placeholder="Wpisz miejsce zdarzenia" required>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">03</div>
+                            <label>Parametry</label>
+                        </div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="saturation">Saturacja</label>
+                                    <div class="unit-input">
+                                        <input class="text" type="number" min="0" max="100" step="any" id="saturation" placeholder="Np. 98" data-unit="%" data-normal-min="95" data-normal-max="100">
+                                        <span class="unit">%</span>
+                                    </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="bloodPressure">Ciśnienie</label>
+                                    <div class="unit-input">
+                                        <input class="text" type="text" inputmode="numeric" pattern="[0-9]+(/[0-9]+)?" id="bloodPressure" placeholder="Np. 120/80" data-unit="mmHg" data-normal-min="90/60" data-normal-max="139/89">
+                                        <span class="unit">mmHg</span>
+                                    </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="pulse">Tętno</label>
+                                    <div class="unit-input">
+                                        <input class="text" type="number" min="0" step="any" id="pulse" placeholder="Np. 75" data-unit="/min" data-normal-min="60" data-normal-max="100">
+                                        <span class="unit">/min</span>
+                                    </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="glucose">Glukoza</label>
+                                    <div class="unit-input">
+                                        <input class="text" type="number" min="0" step="any" id="glucose" placeholder="Np. 95" data-unit="mg/dl" data-normal-min="70" data-normal-max="99">
+                                        <span class="unit">mg/dl</span>
+                                    </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="respiratoryRate">Częstość oddechów</label>
+                                    <div class="unit-input">
+                                        <input class="text" id="respiratoryRate" type="number" min="0" placeholder="Np. 16" data-unit="/min" data-normal-min="12" data-normal-max="20">
+                                        <span class="unit">/min</span>
+                                    </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">04</div>
+                            <label>Badanie EKG</label>
+                        </div>
+
+                        <div class="options">
+                            <label class="option"><input type="radio" name="ekgRhythm"> Rytm zatokowy</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> VF</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> Migotanie przedsionków</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> VT</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> Asystolia</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> PEA</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> Inne</label>
+                            <label class="option"><input type="radio" name="ekgRhythm"> Nie przeprowadzono badania</label>
+                        </div>
+                        <div class="field">
+                            <label for="otherEkg">Inne</label>
+                            <input class="text" id="otherEkg" placeholder="Wpisz inny rytm EKG">
+                        </div>
+                        <div class="ekg-result" id="ekgResult" aria-live="polite"></div>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">05</div>
+                            <label>Wywiad AVPU <span class="required">*</span></label>
+                        </div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="avpu" required> A – spontaniczna</label>
+                            <label class="option"><input type="radio" name="avpu"> V – na głos</label>
+                            <label class="option"><input type="radio" name="avpu"> P – na ból</label>
+                            <label class="option"><input type="radio" name="avpu"> U – brak</label>
+                        </div>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">06</div>
+                            <label>Badanie ABC</label>
+                        </div>
+                        <div class="options">
+                            <label class="option"><input type="radio" name="abcAirway" required> A – drożne drogi oddechowe</label>
+                            <label class="option"><input type="radio" name="abcAirway"> A – niedrożne drogi oddechowe</label>
+                            <label class="option"><input type="radio" name="abcBreathing" required> B – oddech prawidłowy</label>
+                            <label class="option"><input type="radio" name="abcBreathing"> B – oddech nieprawidłowy</label>
+                            <label class="option"><input type="radio" name="abcCirculation" required> C – krążenie prawidłowe</label>
+                            <label class="option"><input type="radio" name="abcCirculation"> C – krążenie nieprawidłowe</label>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">07</div>
+                            <label>Badanie GCS</label>
+                        </div>
+
+                        <div class="field-grid gcs-grid">
+                            <fieldset>
+                                <legend>Otwieranie oczu (E)</legend>
+                                <div class="options">
+                                    <label class="option"><input type="radio" name="gcsEyes"> 4 - spontaniczne</label>
+                                    <label class="option"><input type="radio" name="gcsEyes"> 3 - na głos</label>
+                                    <label class="option"><input type="radio" name="gcsEyes"> 2 - na ból</label>
+                                    <label class="option"><input type="radio" name="gcsEyes"> 1 - brak</label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Odpowiedź słowna (V)</legend>
+                                <div class="options">
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 5 - zorientowana</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 4 - splątana</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 3 - niezrozumiałe słowa</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 2 - niezrozumiałe dźwięki</label>
+                                    <label class="option"><input type="radio" name="gcsVerbal"> 1 - brak</label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Odpowiedź ruchowa (M)</legend>
+                                <div class="options">
+                                    <label class="option"><input type="radio" name="gcsMotor"> 6 - wykonuje polecenia</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 5 - lokalizuje ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 4 - wycofuje na ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 3 - zgięcie na ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 2 - wyprost na ból</label>
+                                    <label class="option"><input type="radio" name="gcsMotor"> 1 - brak</label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="gcs-result" id="gcsResult" aria-live="polite"></div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">08</div>
+                            <label>Wywiad Sample</label>
+                        </div>
+
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="sampleS">S -</label>
+                                <input class="text" id="sampleS" placeholder="Objawy i dolegliwości">
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleA">A -</label>
+                                <input class="text" id="sampleA" placeholder="Alergie">
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleM">M -</label>
+                                <input class="text" id="sampleM" placeholder="Przyjmowane leki">
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleP">P -</label>
+                                <input class="text" id="sampleP" placeholder="Przebyte choroby">
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleL">L -</label>
+                                <input class="text" id="sampleL" placeholder="Ostatni posiłek">
+                            </div>
+
+                            <div class="field">
+                                <label for="sampleE">E -</label>
+                                <input class="text" id="sampleE" placeholder="Okoliczności zdarzenia">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">09</div>
+                            <label>Objawy</label>
+                        </div>
+
+                        <a class="icd-link" href="https://www.icd10.pl/" target="_blank" rel="noopener noreferrer">Wyszukiwarka Kodów ICD-10</a>
+
+                        <div class="options emergency-list">
+                            <label class="option"><input type="checkbox"> Ciało obce w ciele, w tym rany postrzałowe (T15-T19, W34-W40)</label>
+                            <label class="option"><input type="checkbox"> Krwotok wewnętrzny (R58)</label>
+                            <label class="option"><input type="checkbox"> Krwotok tętniczy (R58)</label>
+                            <label class="option"><input type="checkbox"> Uraz kręgosłupa (S13-S34)</label>
+                            <label class="option"><input type="checkbox"> Zawał serca (I21-I22)</label>
+                            <label class="option"><input type="checkbox"> Krwotok BNO (R58)</label>
+                            <label class="option"><input type="checkbox"> Ból głowy (R51.9)</label>
+                            <label class="option"><input type="checkbox"> Ból brzucha (R10.9)</label>
+                            <label class="option"><input type="checkbox"> Duszności (R06.0)</label>
+                            <label class="option"><input type="checkbox"> Wysoka gorączka (R50.9)</label>
+                            <label class="option"><input type="checkbox"> NZK BNO (I46.9)</label>
+                            <label class="option"><input type="checkbox"> Uraz wielonarządowy BNO (T07.0)</label>
+                            <label class="option"><input type="checkbox"> Złamanie otwarte i zamknięte (S02-S92)</label>
+                            <label class="option"><input type="checkbox"> Odwodnienie (E86.0)</label>
+                        </div>
+                        <div class="field">
+                            <label for="otherSymptoms">Inne objawy (Sam kod ICD10)</label>
+                            <input class="text" id="otherSymptoms" placeholder="Inne objawy (Sam kod ICD10)">
+                        </div>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">10</div>
+                            <label for="medicines">Podane leki i wyroby medyczne <span class="required">*</span></label>
+                        </div>
+                        <textarea id="medicines" placeholder="Nazwa, dawka, droga podania..." required></textarea>
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">11</div>
+                            <label for="procedures">Wykonane czynności medyczne <span class="required">*</span></label>
+                        </div>
+                        <textarea id="procedures" placeholder="Opisz wykonane czynności..." required></textarea>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">12</div>
+                            <label for="recommendations">Zalecenia / uwagi kierownika zespołu</label>
+                        </div>
+                        <textarea id="recommendations" placeholder="Wpisz zalecenia lub dodatkowe uwagi"></textarea>
+                    </section>
+
+                    <section class="question full">
+                        <div class="question-head">
+                            <div class="number">13</div>
+                            <label>Transport do szpitala <span class="required">*</span></label>
+                        </div>
+
+                        <div class="options">
+                            <label class="option"><input type="radio" name="transport" required> Tak</label>
+                            <label class="option"><input type="radio" name="transport"> Nie</label>
+                            <label class="option"><input type="radio" name="transport"> Odmowa transportu przez pacjenta</label>
+                            <label class="option"><input type="radio" name="transport"> Odmowa transportu przez zespół</label>
+                        </div>
+                    </section>
+
+                    <div class="final-grid">
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">14</div>
+                            <label for="patient">Imię i nazwisko pacjenta</label>
+                        </div>
+                        <input class="text" id="patient" placeholder="Wpisz dane pacjenta">
+                    </section>
+
+                    <section class="question">
+                        <div class="question-head">
+                            <div class="number">15</div>
+                            <label for="signature">Podpis kierownika ZRM</label>
+                        </div>
+                        <input class="text" id="signature" placeholder="Imię i nazwisko osoby zalogowanej" readonly>
+                    </section>
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label for="attachments">Załączniki</label>
+                    <input class="text" type="file" id="attachments" accept="image/*" multiple>
+                </div>
+
+                <div class="actions">
+                    <button class="reset" type="reset">Wyczyść formularz</button>
+                    <button class="submit" type="submit">Zapisz i prześlij</button>
+                </div>
+            </form>
+                </section>
+            </section>
+        </div>
+
+        <dialog class="preview-dialog" id="previewDialog">
+            <div class="preview-sheet">
+                <h2 class="preview-title">Karta Medycznych Czynności Ratunkowych</h2>
+                <div class="preview-fields" id="previewFields"></div>
+                <div class="preview-attachments" id="previewAttachments"></div>
+                <div class="preview-actions">
+                    <button class="reset" id="editPreview" type="button">Wróć do formularza</button>
+                    <button class="submit" id="confirmSubmit" type="button">Wyślij na Discorda</button>
+                </div>
+            </div>
+        </dialog>
+
+        <div class="footer">©️2026 MAJES_111</div>
+    </main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+    doc,
+    getDoc,
+    getFirestore
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDSt6-f_E4LgWhYpbW2WX89CGZ1r0fBSbM",
+    authDomain: "e-prm-c1b7c.firebaseapp.com",
+    projectId: "e-prm-c1b7c",
+    appId: "1:180932300224:web:998a0e8a353cb37ace4c25"
+};
+const configReady = Object.values(firebaseConfig).every(value =>
+    value && !value.startsWith("UZUPELNIJ_")
+);
+
+const loginView = document.getElementById("loginView");
+const loginForm = document.getElementById("loginForm");
+const loginEmail = document.getElementById("loginEmail");
+const loginPassword = document.getElementById("loginPassword");
+const loginButton = document.getElementById("loginButton");
+const loginStatus = document.getElementById("loginStatus");
+const appView = document.getElementById("appView");
+const dashboardView = document.getElementById("dashboardView");
+const kmcrView = document.getElementById("kmcrView");
+const navWelcome = document.getElementById("navWelcome");
+const dashboardWelcome = document.getElementById("dashboardWelcome");
+const authInputs = [loginEmail, loginPassword, loginButton];
+let auth = null;
+let db = null;
+let nextLoginMessage = "";
+
+function showLogin(message) {
+    loginView.hidden = false;
+    appView.hidden = true;
+    loginStatus.textContent = message;
+    loginPassword.value = "";
+    window.dispatchEvent(new CustomEvent("eprm-auth-state", {
+        detail: { name: "" }
+    }));
+}
+
+function showAuthenticatedUser(name) {
+    const welcome = `Witaj ${name} w E-PRM`;
+    navWelcome.textContent = welcome;
+    dashboardWelcome.textContent = welcome;
+    loginView.hidden = true;
+    appView.hidden = false;
+    dashboardView.hidden = false;
+    kmcrView.hidden = true;
+    window.dispatchEvent(new CustomEvent("eprm-auth-state", {
+        detail: { name }
+    }));
+}
+
+async function rejectAuthenticatedUser(message) {
+    nextLoginMessage = message;
+
+    try {
+        await signOut(auth);
+    } catch (error) {
+        console.error("Firebase sign-out error:", error);
+        nextLoginMessage = "";
+        showLogin(`${message} Nie udało się wylogować automatycznie.`);
+    }
+}
+
+if (configReady) {
+    try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        authInputs.forEach(input => input.disabled = false);
+        loginStatus.textContent = "";
+
+        onAuthStateChanged(auth, async user => {
+            if (!user) {
+                const message = nextLoginMessage || "Zaloguj się służbowym kontem.";
+                nextLoginMessage = "";
+                showLogin(message);
+                return;
+            }
+
+            try {
+                const profile = await getDoc(doc(db, "staffProfiles", user.uid));
+                const name = profile.data()?.fullName;
+
+                if (typeof name !== "string" || !name.trim()) {
+                    await rejectAuthenticatedUser(
+                        "Konto nie ma profilu pracownika z imieniem i nazwiskiem. Skontaktuj się z administratorem."
+                    );
+                    return;
+                }
+
+                showAuthenticatedUser(name.trim());
+            } catch (error) {
+                console.error("Firebase staff profile error:", error);
+                await rejectAuthenticatedUser(
+                    "Nie udało się pobrać profilu pracownika. Sprawdź konfigurację Firestore."
+                );
+                return;
+            }
+        });
+    } catch (error) {
+        console.error("Firebase initialization error:", error);
+        loginStatus.textContent = "Nie udało się uruchomić Firebase. Sprawdź konfigurację projektu.";
+    }
+}
+
+loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!auth) {
+        loginStatus.textContent = "Najpierw skonfiguruj projekt Firebase.";
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginStatus.textContent = "Logowanie...";
+
+    try {
+        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+    } catch (error) {
+        console.error("Firebase sign-in error:", error);
+        loginStatus.textContent = error.code === "auth/invalid-credential"
+            ? "Nieprawidłowy e-mail lub hasło."
+            : "Nie udało się zalogować. Sprawdź dane lub skontaktuj się z administratorem.";
+    } finally {
+        loginButton.disabled = false;
+    }
+});
+
+document.getElementById("openKmcr").addEventListener("click", () => {
+    dashboardView.hidden = true;
+    kmcrView.hidden = false;
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    if (!auth) return;
+
+    try {
+        await signOut(auth);
+    } catch (error) {
+        console.error("Firebase sign-out error:", error);
+        loginStatus.textContent = "Nie udało się wylogować. Spróbuj ponownie.";
+    }
+});
+</script>
+<script>
+const DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1571585481852854353/YAx3HRy-z0wuIjYKaouuT3UfmNw5Nn2Q63Nhw7CSm5Fwur5s4Yjri-boO5LD6x5oUA-4";
+const form = document.getElementById("form");
+const previewDialog = document.getElementById("previewDialog");
+const previewSheet = previewDialog.querySelector(".preview-sheet");
+const previewFields = document.getElementById("previewFields");
+const previewAttachments = document.getElementById("previewAttachments");
+const gcsResult = document.getElementById("gcsResult");
+const ekgResult = document.getElementById("ekgResult");
+const otherEkg = document.getElementById("otherEkg");
+const attachmentsInput = document.getElementById("attachments");
+let pendingSubmission = null;
+window.eprmAuthenticatedName = "";
+
+window.addEventListener("eprm-auth-state", event => {
+    window.eprmAuthenticatedName = event.detail.name;
+    document.getElementById("signature").value = event.detail.name;
+});
+
+function updateParameterColor(input) {
+    input.classList.remove("parameter-low", "parameter-high");
+
+    if (!input.value.trim()) return;
+
+    if (input.id === "bloodPressure") {
+        const values = input.value.split("/").map(value => Number(value));
+        if (values.length !== 2 || values.some(value => !Number.isFinite(value))) return;
+
+        const [systolic, diastolic] = values;
+        if (systolic < 90 || diastolic < 60) input.classList.add("parameter-low");
+        if (systolic > 139 || diastolic > 89) input.classList.add("parameter-high");
+        return;
+    }
+
+    const value = Number(input.value);
+    const normalMin = Number(input.dataset.normalMin);
+    const normalMax = Number(input.dataset.normalMax);
+    if (!Number.isFinite(value)) return;
+
+    if (value < normalMin) input.classList.add("parameter-low");
+    if (value > normalMax) input.classList.add("parameter-high");
+}
+
+form.querySelectorAll("[data-normal-min]").forEach(input => {
+    input.addEventListener("input", () => updateParameterColor(input));
+});
+
+form.addEventListener("paste", event => {
+    const imageItem = Array.from(event.clipboardData?.items ?? [])
+        .find(item => item.type.startsWith("image/"));
+
+    if (!imageItem) return;
+
+    const image = imageItem.getAsFile();
+    if (!image) return;
+
+    event.preventDefault();
+
+    const dataTransfer = new DataTransfer();
+    Array.from(attachmentsInput.files).forEach(file => dataTransfer.items.add(file));
+    dataTransfer.items.add(new File([image], "wklejony-obraz.png", {
+        type: image.type || "image/png"
+    }));
+    attachmentsInput.files = dataTransfer.files;
+});
+
+function updateGcsResult() {
+    const gcsGroups = ["gcsEyes", "gcsVerbal", "gcsMotor"];
+    const selectedScores = gcsGroups.map(groupName => {
+        const selected = form.querySelector(`input[name="${groupName}"]:checked`);
+        return selected ? Number.parseInt(selected.parentElement.textContent, 10) : null;
+    });
+
+    if (selectedScores.some(score => score === null)) {
+        gcsResult.className = "gcs-result";
+        gcsResult.replaceChildren();
+        return;
+    }
+
+    const total = selectedScores.reduce((sum, score) => sum + score, 0);
+    let resultText;
+    let resultClass;
+
+    if (total === 15) {
+        resultText = "15 - Pacjent Świadomy";
+        resultClass = "gcs-none";
+    } else if (total >= 12) {
+        resultText = `${total} - Lekkie zaburzenia świadomości`;
+        resultClass = "gcs-mild";
+    } else if (total >= 8) {
+        resultText = `${total} - Średnie zaburzenia świadomości`;
+        resultClass = "gcs-moderate";
+    } else {
+        resultText = `${total} - Ciężkie zaburzenia świadomości`;
+        resultClass = "gcs-severe";
+    }
+
+    gcsResult.className = `gcs-result ${resultClass}`;
+    gcsResult.textContent = resultText;
+
+}
+
+function updateEkgResult() {
+    const selected = form.querySelector('input[name="ekgRhythm"]:checked');
+
+    if (!selected) {
+        ekgResult.className = "ekg-result";
+        ekgResult.replaceChildren();
+        return;
+    }
+
+    const rhythm = selected.parentElement.innerText.trim();
+    const customRhythm = otherEkg.value.trim();
+    const isNormal = rhythm === "Rytm zatokowy";
+    const isNotPerformed = rhythm === "Nie przeprowadzono badania";
+    const resultClass = isNotPerformed ? "ekg-not-performed" : (isNormal ? "ekg-normal" : "ekg-abnormal");
+    ekgResult.className = `ekg-result ${resultClass}`;
+    ekgResult.textContent = `EKG: ${rhythm === "Inne" && customRhythm ? customRhythm : rhythm}`;
+}
+
+form.addEventListener("click", event => {
+    const radio = event.target.closest('input[type="radio"]');
+    if (!radio || !form.contains(radio)) return;
+
+    const group = form.querySelectorAll(
+        `input[type="radio"][name="${CSS.escape(radio.name)}"]`
+    );
+
+    if (radio.dataset.selected === "true") {
+        radio.checked = false;
+        radio.dataset.selected = "false";
+        updateGcsResult();
+        updateEkgResult();
+        return;
+    }
+
+    group.forEach(option => {
+        option.dataset.selected = option === radio ? "true" : "false";
+    });
+    updateGcsResult();
+    updateEkgResult();
+});
+
+otherEkg.addEventListener("input", updateEkgResult);
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!window.eprmAuthenticatedName) {
+        alert("Zaloguj się, aby wypełnić kartę E-KMCR.");
+        return;
+    }
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    const groupedFields = new Map();
+    const processedRadios = new Set();
+
+    function addField(question, value) {
+        if (!groupedFields.has(question)) groupedFields.set(question, []);
+        groupedFields.get(question).push(value);
+    }
+
+    form.querySelectorAll("input, textarea, select").forEach(element => {
+        const type = element.type;
+
+        if (type === "radio") {
+            if (processedRadios.has(element.name)) return;
+            processedRadios.add(element.name);
+
+            const selected = form.querySelector(
+                `input[name="${CSS.escape(element.name)}"]:checked`
+            );
+
+            if (selected) {
+                addField(
+                    getQuestionName(element),
+                    selected.parentElement.innerText.trim()
+                );
+            }
+            return;
+        }
+
+        if (type === "checkbox") return;
+        if (type === "file") return;
+        if (element.id === "otherSymptoms") return;
+
+        if (element.value.trim()) {
+            const fieldLabel = element.closest(".field")?.querySelector("label");
+            const unit = element.dataset.unit ? ` ${element.dataset.unit}` : "";
+            const answer = fieldLabel
+                ? `${fieldLabel.innerText.replace("*", "").trim()} ${element.value.trim()}${unit}`
+                : `${element.value.trim()}${unit}`;
+
+            addField(getQuestionName(element), answer);
+        }
+    });
+
+    const checkboxGroups = new Map();
+
+    form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        const question = getQuestionName(checkbox);
+        if (!checkboxGroups.has(question)) checkboxGroups.set(question, []);
+
+        if (checkbox.checked) {
+            checkboxGroups.get(question).push(
+                checkbox.parentElement.innerText.trim()
+            );
+        }
+    });
+
+    checkboxGroups.forEach((answers, question) => {
+        if (answers.length) addField(question, answers.join(", "));
+    });
+
+    const otherSymptoms = document.getElementById("otherSymptoms").value.trim();
+    if (otherSymptoms) {
+        addField("Objawy", otherSymptoms);
+    }
+
+    const fields = Array.from(groupedFields, ([name, values]) => ({
+        name,
+        value: values.join("\n"),
+        inline: false
+    }));
+
+    const questionOrder = Array.from(form.querySelectorAll(".question"), question =>
+        question.querySelector(".question-head label")?.innerText.replace("*", "").trim()
+    );
+
+    fields.sort((first, second) =>
+        questionOrder.indexOf(first.name) - questionOrder.indexOf(second.name)
+    );
+
+    const attachments = Array.from(document.getElementById("attachments").files);
+    showPreview(fields, attachments);
+});
+
+form.addEventListener("reset", () => {
+    requestAnimationFrame(() => {
+        document.getElementById("signature").value = window.eprmAuthenticatedName;
+    });
+});
+
+function showPreview(fields, attachments) {
+    previewFields.replaceChildren();
+
+    fields.forEach(field => {
+        const item = document.createElement("div");
+        const name = document.createElement("strong");
+        const value = document.createElement("span");
+
+        item.className = "preview-field";
+        name.textContent = field.name;
+        value.textContent = field.value;
+        item.append(name, value);
+        previewFields.append(item);
+    });
+
+    previewAttachments.replaceChildren();
+    if (attachments.length) {
+        const title = document.createElement("h3");
+        const list = document.createElement("ul");
+
+        title.textContent = "Załączniki";
+        attachments.forEach(file => {
+            const item = document.createElement("li");
+            item.textContent = file.name;
+            list.append(item);
+        });
+        previewAttachments.append(title, list);
+    }
+
+    pendingSubmission = { fields, attachments };
+    previewDialog.style.height = "auto";
+    previewSheet.style.transform = "scale(1)";
+    previewDialog.showModal();
+    requestAnimationFrame(fitPreview);
+}
+
+function fitPreview() {
+    previewDialog.style.height = "auto";
+    previewSheet.style.transform = "scale(1)";
+
+    const contentHeight = previewSheet.scrollHeight;
+    const contentWidth = previewSheet.scrollWidth;
+    const availableHeight = window.innerHeight - 40;
+    const availableWidth = previewDialog.clientWidth;
+    const scale = Math.min(
+        1,
+        availableHeight / contentHeight,
+        availableWidth / contentWidth
+    );
+
+    previewSheet.style.transform = `scale(${scale})`;
+    previewDialog.style.height = `${Math.ceil(contentHeight * scale)}px`;
+}
+
+window.addEventListener("resize", () => {
+    if (previewDialog.open) fitPreview();
+});
+
+document.getElementById("editPreview").addEventListener("click", () => {
+    previewDialog.close();
+});
+
+document.getElementById("confirmSubmit").addEventListener("click", async event => {
+    if (!pendingSubmission) return;
+
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.textContent = "Wysyłanie...";
+    await sendSubmission(pendingSubmission.fields, pendingSubmission.attachments);
+    button.disabled = false;
+    button.textContent = "Wyślij na Discorda";
+});
+
+async function sendSubmission(fields, attachments) {
+    const embed = {
+        title: "🚑 Nowa karta medycznych czynności ratunkowych",
+        description: "E-KMCR • WSPR Milanów",
+        color: 0x159a9c,
+        fields: fields.slice(0, 25),
+        footer: {
+            text: "E-KMCR • WSPR Milanów"
+        },
+        timestamp: new Date().toISOString()
+    };
+
+    if (attachments.length) {
+        embed.image = {
+            url: `attachment://${attachments[0].name}`
+        };
+    }
+
+    const formData = new FormData();
+    formData.append("payload_json", JSON.stringify({
+        username: "E-KMCR",
+        embeds: [embed]
+    }));
+
+    attachments.forEach((file, index) => {
+        formData.append(`files[${index}]`, file, file.name);
+    });
+
+    try {
+        const response = await fetch(DISCORD_WEBHOOK, {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+            const details = await response.text();
+            console.error("Webhook response:", response.status, details);
+            alert(`Nie udało się wysłać karty (błąd ${response.status}). Sprawdź logi funkcji Netlify.`);
+            return;
+        }
+
+        alert("Karta została wysłana na Discorda.");
+        previewDialog.close();
+        pendingSubmission = null;
+        form.reset();
+    } catch (error) {
+        console.error("Send error:", error);
+        alert("Nie można połączyć się z funkcją Netlify. Sprawdź, czy została wdrożona.");
+    }
+}
+
+function getQuestionName(element) {
+    const question = element.closest(".question");
+    const label = question?.querySelector(".question-head label");
+
+    return label
+        ? label.innerText.replace("*", "").trim()
+        : element.id || "Odpowiedź";
+}
+</script>
+</body>
+</html>
